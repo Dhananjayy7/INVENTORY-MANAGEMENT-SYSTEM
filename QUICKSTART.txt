@@ -1,0 +1,169 @@
+================================================================================
+QUICK START GUIDE - INVENTORY MANAGEMENT SYSTEM
+================================================================================
+
+📋 WHAT YOU HAVE:
+-----------------
+✓ Complete Java Swing application
+✓ MySQL database schema
+✓ All CRUD operations (Create, Read, Update, Delete)
+✓ Search and filter functionality
+✓ Real-time statistics
+✓ Professional GUI design
+
+📁 PROJECT FILES:
+----------------
+1. src/main/java/com/inventory/
+   ├── model/Product.java           - Product data model
+   ├── dao/ProductDAO.java          - Database operations
+   ├── util/DatabaseConnection.java - Database connection
+   └── ui/
+       ├── InventoryManagementSystem.java - Main application window
+       └── ProductDialog.java             - Add/Edit product dialog
+
+2. database_schema.sql - Database setup script
+3. pom.xml            - Maven configuration (optional)
+4. compile.bat        - Compilation script
+5. run.bat            - Run script
+6. README.md          - Full documentation
+
+
+⚡ QUICK START (3 EASY STEPS):
+------------------------------
+
+STEP 1: SETUP DATABASE
+   a) Install MySQL (if not installed)
+   b) Open MySQL Command Line or Workbench
+   c) Run these commands:
+      
+      CREATE DATABASE inventory_db;
+      USE inventory_db;
+      SOURCE C:\Users\ASUS\New folder (2)\database_schema.sql;
+      
+   d) Verify: SELECT * FROM products;
+
+STEP 2: UPDATE DATABASE CREDENTIALS
+   a) Open: src\main\java\com\inventory\util\DatabaseConnection.java
+   b) Change line 13-14:
+      private static final String USERNAME = "root";
+      private static final String PASSWORD = "YOUR_MYSQL_PASSWORD";
+   c) Save the file
+
+STEP 3: RUN THE APPLICATION
+
+   Option A - Using IDE (EASIEST):
+   --------------------------------
+   1. Open project in Eclipse or IntelliJ IDEA
+   2. Add MySQL Connector/J to libraries:
+      - Download: https://dev.mysql.com/downloads/connector/j/
+      - Add JAR to project build path
+   3. Run: InventoryManagementSystem.java
+   
+   Option B - Using Maven:
+   -----------------------
+   1. Install Maven (if not installed)
+   2. Open terminal in project folder
+   3. Run: mvn clean compile
+   4. Run: mvn exec:java -Dexec.mainClass="com.inventory.ui.InventoryManagementSystem"
+   
+   Option C - Using Command Line:
+   ------------------------------
+   1. Download MySQL Connector/J JAR
+   2. Edit run.bat, update line 13 with JAR path
+   3. Double-click compile.bat
+   4. Double-click run.bat
+
+
+🎯 FEATURES OVERVIEW:
+--------------------
+
+1. ADD PRODUCT
+   - Click "Add Product" button
+   - Fill: Name, Price, Quantity, Category
+   - Click "Save"
+
+2. VIEW PRODUCTS
+   - All products display in table
+   - Statistics show on right panel
+
+3. UPDATE PRODUCT
+   - Select product row
+   - Click "Update Product"
+   - Modify fields
+   - Click "Save"
+
+4. DELETE PRODUCT
+   - Select product row
+   - Click "Delete Product"
+   - Confirm deletion
+
+5. SEARCH
+   - Enter name in search box
+   - Click "Search"
+   - Click "Refresh" for all products
+
+6. FILTER BY CATEGORY
+   - Select category from dropdown
+   - View filtered results
+
+
+🔧 TROUBLESHOOTING:
+------------------
+
+❌ Problem: "ClassNotFoundException: com.mysql.cj.jdbc.Driver"
+✅ Solution: Download MySQL Connector/J and add to classpath
+
+❌ Problem: "Access denied for user 'root'"
+✅ Solution: Update password in DatabaseConnection.java
+
+❌ Problem: "Unknown database 'inventory_db'"
+✅ Solution: Run database_schema.sql in MySQL
+
+❌ Problem: Cannot connect to MySQL
+✅ Solution: Start MySQL service
+   Windows: net start MySQL80
+
+
+📊 SYSTEM REQUIREMENTS:
+-----------------------
+- Java JDK 8 or higher
+- MySQL Server 5.7 or higher
+- MySQL Connector/J 8.0.x
+- Windows/Linux/macOS
+
+
+📧 SAMPLE DATA:
+--------------
+The database includes 7 sample products:
+- Laptop ($999.99)
+- Mouse ($25.50)
+- Keyboard ($45.00)
+- Office Chair ($150.00)
+- Desk ($200.00)
+- Notebook ($5.99)
+- Pen Set ($12.50)
+
+
+💡 TIPS:
+-------
+1. Press Enter in dialog fields to save quickly
+2. Use search for quick product lookup
+3. Category filter helps organize inventory
+4. Statistics update automatically
+5. All changes save to database immediately
+
+
+🚀 NEXT STEPS:
+-------------
+1. Customize database credentials
+2. Add more categories as needed
+3. Import your existing inventory
+4. Start managing your products!
+
+
+For detailed documentation, see README.md
+For step-by-step setup, see setup_instructions.txt
+
+================================================================================
+READY TO GO! Start with STEP 1 above ☝
+================================================================================

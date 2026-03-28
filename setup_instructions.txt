@@ -1,0 +1,149 @@
+================================================================================
+INVENTORY MANAGEMENT SYSTEM - SETUP INSTRUCTIONS
+================================================================================
+
+STEP 1: INSTALL PREREQUISITES
+------------------------------
+1. Java Development Kit (JDK) 8 or higher
+   - Download from: https://www.oracle.com/java/technologies/downloads/
+   - Verify installation: Open command prompt and run "java -version"
+
+2. MySQL Server
+   - Download from: https://dev.mysql.com/downloads/mysql/
+   - Install and remember your root password
+
+3. MySQL JDBC Driver (Connector/J)
+   - Download from: https://dev.mysql.com/downloads/connector/j/
+   - Extract the JAR file (mysql-connector-java-8.0.x.jar)
+   - Save it in a known location
+
+
+STEP 2: DATABASE SETUP
+----------------------
+1. Start MySQL Server
+   - Windows: Start MySQL service from Services panel
+   - Or run: net start MySQL80 (or your MySQL service name)
+
+2. Create the database
+   - Open MySQL Command Line Client or MySQL Workbench
+   - Login with your credentials
+   - Run the following commands:
+   
+   CREATE DATABASE inventory_db;
+   USE inventory_db;
+   
+3. Execute the schema script
+   - In MySQL, run: source C:\path\to\database_schema.sql
+   - Or copy and paste the contents of database_schema.sql and execute
+
+
+STEP 3: CONFIGURE DATABASE CONNECTION
+-------------------------------------
+1. Open file: src\main\java\com\inventory\util\DatabaseConnection.java
+
+2. Update the following lines with your MySQL credentials:
+   
+   private static final String URL = "jdbc:mysql://localhost:3306/inventory_db";
+   private static final String USERNAME = "root";
+   private static final String PASSWORD = "your_password_here";
+   
+3. Save the file
+
+
+STEP 4: COMPILE THE PROJECT
+---------------------------
+Option A: Using provided batch script
+   - Double-click compile.bat
+   - Wait for compilation to complete
+
+Option B: Manual compilation
+   - Open command prompt in project directory
+   - Create bin folder: mkdir bin
+   - Compile files:
+     javac -d bin src\main\java\com\inventory\model\*.java
+     javac -d bin -cp bin src\main\java\com\inventory\util\*.java
+     javac -d bin -cp bin src\main\java\com\inventory\dao\*.java
+     javac -d bin -cp bin src\main\java\com\inventory\ui\*.java
+
+
+STEP 5: RUN THE APPLICATION
+---------------------------
+Option A: Using IDE (Recommended for beginners)
+   1. Import project into Eclipse/IntelliJ IDEA
+   2. Add MySQL JDBC driver JAR to project libraries
+   3. Right-click InventoryManagementSystem.java
+   4. Select "Run as Java Application"
+
+Option B: Using Command Line
+   1. Edit run.bat and update the MySQL JDBC driver path
+   2. Double-click run.bat
+
+Option C: Manual run
+   - Open command prompt in project directory
+   - Run: java -cp "bin;C:\path\to\mysql-connector-java-8.0.x.jar" com.inventory.ui.InventoryManagementSystem
+
+
+STEP 6: VERIFY APPLICATION
+--------------------------
+1. Application window should open showing "Inventory Management System"
+2. You should see sample products in the table
+3. Test the features:
+   - Click "Add Product" to add a new item
+   - Select a product and click "Update Product" to edit
+   - Select a product and click "Delete Product" to remove
+   - Use search box to find products
+   - Use category filter to view by category
+
+
+TROUBLESHOOTING
+---------------
+Problem: "ClassNotFoundException: com.mysql.cj.jdbc.Driver"
+Solution: MySQL JDBC driver not in classpath. Download and add to classpath.
+
+Problem: "SQLException: Access denied for user"
+Solution: Check database credentials in DatabaseConnection.java
+
+Problem: "SQLException: Unknown database 'inventory_db'"
+Solution: Create the database using database_schema.sql
+
+Problem: "Can't connect to MySQL server"
+Solution: Ensure MySQL service is running
+
+Problem: Compilation errors
+Solution: Verify JDK installation and JAVA_HOME environment variable
+
+
+USING THE APPLICATION
+--------------------
+ADD PRODUCT:
+1. Click "Add Product" button
+2. Enter: Name, Price, Quantity, Category
+3. Click "Save"
+
+UPDATE PRODUCT:
+1. Click on a product row to select it
+2. Click "Update Product" button
+3. Modify the fields
+4. Click "Save"
+
+DELETE PRODUCT:
+1. Click on a product row to select it
+2. Click "Delete Product" button
+3. Confirm deletion
+
+SEARCH:
+1. Type product name in search box
+2. Click "Search" button
+3. Click "Refresh" to see all products
+
+FILTER BY CATEGORY:
+1. Select category from dropdown
+2. View filtered products
+3. Select "All Categories" to see all
+
+
+SUPPORT
+-------
+For more information, refer to README.md
+
+================================================================================

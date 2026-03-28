@@ -1,0 +1,170 @@
+=====================================================================
+    BILLING SYSTEM TROUBLESHOOTING GUIDE
+=====================================================================
+
+PROBLEM: Sales processing not working
+
+MOST LIKELY CAUSE: The 'sales' table doesn't exist in your database yet.
+
+=====================================================================
+    SOLUTION - Create the Sales Table
+=====================================================================
+
+OPTION 1: Using MySQL Workbench (RECOMMENDED)
+---------------------------------------------------------------------
+1. Open MySQL Workbench
+2. Connect to your local MySQL server (username: root, password: Dj@031006)
+3. Click on "inventory_db" schema in the left panel
+4. Click "File" → "Open SQL Script"
+5. Browse to: create-sales-table.sql (in this folder)
+6. Click the lightning bolt icon (⚡) to execute
+7. You should see "Sales table created successfully!"
+
+OPTION 2: Using MySQL Command Line
+---------------------------------------------------------------------
+If MySQL is in your PATH:
+
+mysql -u root -pDj@031006 inventory_db < create-sales-table.sql
+
+OPTION 3: Using HeidiSQL or phpMyAdmin
+---------------------------------------------------------------------
+1. Connect to MySQL (host: localhost, user: root, password: Dj@031006)
+2. Select database: inventory_db
+3. Go to Query tab
+4. Copy and paste contents from create-sales-table.sql
+5. Execute the query
+
+OPTION 4: Manual Entry
+---------------------------------------------------------------------
+Open any MySQL client and run this SQL:
+
+USE inventory_db;
+
+CREATE TABLE IF NOT EXISTS sales (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    product_id INT NOT NULL,
+    product_name VARCHAR(255) NOT NULL,
+    quantity INT NOT NULL,
+    unit_price DECIMAL(10, 2) NOT NULL,
+    total_amount DECIMAL(10, 2) NOT NULL,
+    customer_name VARCHAR(255),
+    payment_method VARCHAR(50) NOT NULL,
+    sale_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);
+
+=====================================================================
+    VERIFICATION STEPS
+=====================================================================
+
+After creating the table, verify it exists:
+
+1. In MySQL Workbench or your MySQL client, run:
+   
+   USE inventory_db;
+   SHOW TABLES;
+
+2. You should see both 'products' and 'sales' tables listed
+
+3. To see the sales table structure:
+   
+   DESCRIBE sales;
+
+=====================================================================
+    TESTING THE BILLING SYSTEM
+=====================================================================
+
+Once the sales table is created:
+
+1. Run the application: quick-run.bat
+2. Click "Billing System" button (Purple)
+3. Select a product from dropdown
+4. Enter quantity (e.g., 2)
+5. Click "Add to Cart"
+6. Enter customer name (optional)
+7. Select payment method
+8. Click "Process Sale"
+
+If successful, you'll see:
+- "Sale processed successfully!" message
+- Product quantity will be reduced in inventory
+- Cart will be cleared
+
+=====================================================================
+    COMMON ERROR MESSAGES AND SOLUTIONS
+=====================================================================
+
+ERROR: "Table 'inventory_db.sales' doesn't exist"
+SOLUTION: Create the sales table using one of the options above
+
+ERROR: "Cannot add or update a child row: a foreign key constraint fails"
+SOLUTION: Make sure the product still exists in the products table
+
+ERROR: "Insufficient stock!"
+SOLUTION: The product doesn't have enough quantity in inventory
+
+ERROR: "Cart is empty!"
+SOLUTION: Add at least one item to cart before processing sale
+
+ERROR: "Database connection failed"
+SOLUTION: 
+- Check MySQL is running
+- Verify password is correct (Dj@031006)
+- Ensure inventory_db database exists
+
+=====================================================================
+    CHECKING THE DATABASE MANUALLY
+=====================================================================
+
+To see if sales were recorded:
+
+SELECT * FROM sales ORDER BY sale_date DESC LIMIT 10;
+
+To see sales summary:
+
+SELECT 
+    product_name,
+    SUM(quantity) as total_sold,
+    SUM(total_amount) as total_revenue
+FROM sales 
+GROUP BY product_name 
+ORDER BY total_revenue DESC;
+
+=====================================================================
+    FILES YOU NEED
+=====================================================================
+
+✓ create-sales-table.sql     - SQL script to create sales table
+✓ update_schema.sql           - Alternative SQL script
+✓ This file                   - Troubleshooting guide
+
+=====================================================================
+    NEED MORE HELP?
+=====================================================================
+
+If you're still having issues:
+
+1. Check the console output when running the app
+2. Look for error messages starting with "Error creating sale!"
+3. The error will print detailed information about what went wrong
+
+Common console errors:
+- SQLException: Check if sales table exists
+- NullPointerException: Check if product was selected
+- NumberFormatException: Check if quantity is a valid number
+
+=====================================================================
+    QUICK CHECKLIST
+=====================================================================
+
+Before using Billing System, ensure:
+☐ MySQL is running
+☐ inventory_db database exists
+☐ products table has data
+☐ sales table exists (THIS IS USUALLY THE MISSING STEP!)
+☐ Application is running (quick-run.bat)
+
+=====================================================================
+
+Created: 2025-11-02
+Version: 2.0

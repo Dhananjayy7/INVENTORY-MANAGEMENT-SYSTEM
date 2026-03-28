@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:body>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:sz w:val="30"/>
+</w:rPr>
+<w:t>INVENTORY MANAGEMENT SYSTEM</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:sz w:val="24"/>
+</w:rPr>
+<w:t>Technical Report</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:br w:type="page"/>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:sz w:val="24"/>
+</w:r>
+<w:t>ABSTRACT</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>This document presents a comprehensive technical report on the Inventory Management System, a Java Swing-based application with MySQL database integration. The system provides essential inventory management features including product tracking, billing functionality, and daily reporting capabilities. This report details the system's architecture, implementation, and functionality.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:br w:type="page"/>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:sz w:val="24"/>
+</w:r>
+<w:t>TABLE OF CONTENTS</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>Abstract ..................................................................................................................... 1</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>1. Introduction ............................................................................................................. 2</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>2. Literature Survey ..................................................................................................... 6</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>3. Requirement Analysis ............................................................................................. 9</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>4. Architecture &amp; Design .......................................................................................... 12</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>5. Implementation ..................................................................................................... 15</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>6. Results and Discussion .......................................................................................... 20</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>7. Conclusion ............................................................................................................. 25</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>8. References ............................................................................................................. 26</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:br w:type="page"/>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:sz w:val="24"/>
+</w:r>
+<w:t>1. INTRODUCTION</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>1.1 Problem Statement</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>Inventory management is a critical aspect of business operations, particularly for retail and wholesale organizations. Traditional manual inventory tracking methods are prone to errors, inefficiencies, and lack real-time visibility. The need for an automated inventory management system that can track products, manage stock levels, process sales, and generate reports is essential for modern businesses.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>1.2 Scope of Work</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>The Inventory Management System is designed to provide a comprehensive solution for managing product inventory with the following key features:</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Product Management: Add, update, delete, and view products with details such as name, description, quantity, and price</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Billing System: Process sales transactions with customer information and payment methods</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Daily Reporting: Generate reports on daily sales and inventory status</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Database Integration: MySQL database for persistent storage of product and transaction data</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• User-Friendly Interface: Intuitive graphical user interface with enhanced button visibility</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:br w:type="page"/>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:sz w:val="24"/>
+</w:r>
+<w:t>2. LITERATURE SURVEY</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>Inventory management systems have evolved significantly with advances in technology. Traditional systems relied on manual record-keeping, which was time-consuming and error-prone. Modern inventory management systems leverage database technologies and graphical user interfaces to provide real-time tracking and reporting capabilities.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>Java Swing has been widely used for developing desktop applications due to its platform independence and rich set of UI components. MySQL is a popular choice for database management due to its reliability, performance, and ease of use. The combination of Java Swing and MySQL provides a robust foundation for developing inventory management applications.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>Recent trends in inventory management include integration with barcode scanning, cloud-based storage, and mobile accessibility. However, for small to medium-sized businesses, a desktop-based solution with local database storage remains a practical and cost-effective option.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:br w:type="page"/>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:sz w:val="24"/>
+</w:r>
+<w:t>3. REQUIREMENT ANALYSIS</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>3.1 Software Requirements</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Java Development Kit (JDK) 8 or higher</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• MySQL Database Server 5.7 or higher</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• MySQL Connector/J JDBC Driver</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Integrated Development Environment (IDE) such as IntelliJ IDEA or Eclipse</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Apache Maven for dependency management</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>3.2 Hardware Requirements</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Minimum 2 GHz processor</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Minimum 4 GB RAM</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Minimum 500 MB available disk space</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Display resolution of 1024x768 or higher</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:br w:type="page"/>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:sz w:val="24"/>
+</w:r>
+<w:t>4. ARCHITECTURE &amp; DESIGN</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>4.1 System Architecture</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>The Inventory Management System follows a three-tier architecture:</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Presentation Layer: Java Swing GUI components for user interaction</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>• Business Logic Layer: Service classes for processing business rules</w:t>
+</w:r>
+</w:p>
+</w:p>
+</w:body>
+</w:document>
