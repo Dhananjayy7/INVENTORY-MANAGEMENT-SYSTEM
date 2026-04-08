@@ -18,6 +18,8 @@ A comprehensive inventory management system built with Java Swing and MySQL data
 - **Java Swing** - GUI framework
 - **MySQL** - Database management system
 - **JDBC** - Database connectivity
+- - **Python** - Report generation
+
 
 ## Project Structure
 
